@@ -1,4 +1,4 @@
-# Spendly — Aplikasi Pencatat Keuangan Mahasiswa & Auto-Catat Back Tap
+# Spendly - Aplikasi Pencatat Keuangan Mahasiswa & Auto-Catat Back Tap
 
 ![React Native](https://img.shields.io/badge/React_Native-0.79-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Expo](https://img.shields.io/badge/Expo_SDK-53-000020?style=flat-square&logo=expo&logoColor=white)
