@@ -1,0 +1,49 @@
+name: Build iOS Unsigned IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Expo Prebuild iOS
+        run: npx expo prebuild --platform ios --clean
+
+      - name: Build Unsigned Archive
+        run: |
+          cd ios
+          xcodebuild -workspace *.xcworkspace \
+            -scheme Spendly \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath $PWD/build/Spendly.xcarchive \
+            archive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package IPA
+        run: |
+          mkdir -p ios/build/Payload
+          cp -r ios/build/Spendly.xcarchive/Products/Applications/*.app ios/build/Payload/
+          cd ios/build
+          zip -r Spendly.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Spendly-iOS
+          path: ios/build/Spendly.ipa
