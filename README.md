@@ -8,6 +8,15 @@
 
 **Spendly** adalah aplikasi manajemen keuangan pribadi (*offline-first*) yang dirancang khusus untuk ritme pengeluaran harian mahasiswa. Aplikasi ini menggabungkan pencatatan manual super cepat, manajemen anggaran harian otomatis, serta integrasi **iOS Back Tap & Apple Shortcuts OCR** untuk membaca struk transfer maupun QRIS (**SeaBank** dan **BRImo**) hanya dengan mengetuk bagian belakang iPhone dua kali.
 
+<p align="center">
+  <img src="assets/screenshots/beranda.png" alt="Beranda Spendly" width="185" />
+  &nbsp;
+  <img src="assets/screenshots/riwayat.png" alt="Riwayat Transaksi" width="185" />
+  &nbsp;
+  <img src="assets/screenshots/laporan.png" alt="Laporan Keuangan" width="185" />
+  &nbsp;
+  <img src="assets/screenshots/rencana.png" alt="Rencana & Tagihan" width="185" />
+</p>
 ---
 
 ## Fitur Utama
